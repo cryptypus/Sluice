@@ -175,7 +175,7 @@ To remove every filter: `target\debug\sluice-rescue.exe --stop-service`
 
 ## Privacy
 
-No accounts, no telemetry. Rules and history stay on your PC.
+Everything is local so everything is on your pc. We don't collect anything.
 
 ## Docs
 
