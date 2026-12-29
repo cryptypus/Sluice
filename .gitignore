@@ -1,0 +1,10 @@
+/target
+/dist
+node_modules
+app/dist
+*.log
+app/src-tauri/bin
+app/src-tauri/gen
+# Working notes, only for this PC
+/notes
+*.tsbuildinfo

@@ -1,0 +1,27 @@
+[package]
+name = "sluice-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Pipe name for tests, and made-up traffic without filters.
+dev = ["sluice-ipc/dev"]
+
+[dependencies]
+sluice-core.workspace = true
+sluice-firewall.workspace = true
+sluice-ipc.workspace = true
+sluice-platform.workspace = true
+sluice-storage.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+windows-service = "0.8"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+sluice-ipc = { workspace = true, features = ["dev"] }

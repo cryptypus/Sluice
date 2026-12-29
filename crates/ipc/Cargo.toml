@@ -1,0 +1,24 @@
+[package]
+name = "sluice-ipc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Lets a client talk to a service that runs in a console. Never in a release.
+dev = []
+
+[dependencies]
+sluice-core.workspace = true
+sluice-platform.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+windows-service = "0.8"
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

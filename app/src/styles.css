@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-400.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+
+/* Colours are only ever used through these names. */
+[data-theme="dark"],
+:root {
+  --bg: #141318;
+  --side: #100f13;
+  --panel: #1a191f;
+  --raised: #222127;
+  --border: #2c2a33;
+  --text: #eceaf0;
+  --quiet: #a19dab;
+  --accent: #f2a65a;
+  --blocked: #f3707b;
+  --hover: #222128;
+  --selected: #2b2932;
+  --received: #4a8fe7;
+  --sent: #d9822b;
+  --allowed: #7d7988;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #faf9f7;
+  --side: #f1efeb;
+  --panel: #ffffff;
+  --raised: #ffffff;
+  --border: #e0ddd6;
+  --text: #1f1d24;
+  --quiet: #625e6b;
+  --accent: #9a4f0b;
+  --blocked: #b3202e;
+  --hover: #efede8;
+  --selected: #e5e2db;
+  --received: #2f6fd0;
+  --sent: #b8620e;
+  --allowed: #8b8794;
+  color-scheme: light;
+}
+[data-theme="dark-contrast"] {
+  --bg: #000000;
+  --side: #000000;
+  --panel: #000000;
+  --raised: #000000;
+  --border: #b8b5c0;
+  --text: #ffffff;
+  --quiet: #e2e0e8;
+  --accent: #ffc079;
+  --blocked: #ff8f98;
+  --hover: #1f1e24;
+  --selected: #33313b;
+  --received: #8fc1ff;
+  --sent: #ffc079;
+  --allowed: #b8b5c0;
+  color-scheme: dark;
+}
+[data-theme="light-contrast"] {
+  --bg: #ffffff;
+  --side: #ffffff;
+  --panel: #ffffff;
+  --raised: #ffffff;
+  --border: #55515e;
+  --text: #000000;
+  --quiet: #33303a;
+  --accent: #6b3300;
+  --blocked: #8c0010;
+  --hover: #eeeeee;
+  --selected: #dddddd;
+  --received: #003e9e;
+  --sent: #8a4400;
+  --allowed: #55515e;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-side: var(--side);
+  --color-raised: var(--raised);
+  --color-line: var(--border);
+  --color-text: var(--text);
+  --color-quiet: var(--quiet);
+  --color-accent: var(--accent);
+  --color-blocked: var(--blocked);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  --text-*: initial;
+  --text-sm: 0.75rem;
+  --text-sm--line-height: 1rem;
+  --text-base: 0.8125rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --radius-*: initial;
+  --radius: 6px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+  --shadow-*: initial;
+}
+
+:root {
+  --row: 2.25rem;
+  --control: 2rem;
+}
+:root[data-density="compact"] {
+  --row: 1.75rem;
+  --control: 1.75rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg text-text font-sans text-base select-none overflow-hidden;
+  }
+  /* A border instead of a shadow marks the edge of the frameless window. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  button {
+    @apply cursor-default;
+  }
+  input,
+  textarea,
+  .selectable {
+    @apply select-text;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border: 3px solid var(--bg);
+    border-radius: 6px;
+  }
+}
+
+@utility numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .appear {
+    animation: appear 120ms ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Windows' own high contrast: keep the marks that are drawn with colours. */
+@media (forced-colors: active) {
+  .strip,
+  .chart {
+    forced-color-adjust: none;
+    --text: CanvasText;
+    --border: GrayText;
+    --blocked: Highlight;
+    --received: LinkText;
+    --sent: Highlight;
+    --allowed: GrayText;
+  }
+  [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

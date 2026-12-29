@@ -1,0 +1,20 @@
+{
+  "bundle": {
+    "publisher": "Sluice",
+    "shortDescription": "Allows and blocks network access per program",
+    "resources": {
+      "bin/sluice.exe": "sluice.exe",
+      "bin/sluice-service.exe": "sluice-service.exe",
+      "bin/sluice-rescue.exe": "sluice-rescue.exe"
+    },
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": {
+        "installMode": "perMachine",
+        "installerHooks": "installer.nsh",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}
