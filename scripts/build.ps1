@@ -2,6 +2,9 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $root 'target' }
+# Messages in the programs name source files. Leave out where they were built.
+$cargo = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
+$env:CARGO_ENCODED_RUSTFLAGS = @("--remap-path-prefix=$env:USERPROFILE=~", "--remap-path-prefix=$cargo=cargo", "--remap-path-prefix=$target=target", "--remap-path-prefix=$root=sluice") -join [char]0x1f
 # Only the exit code counts: tools also write normal progress to the error stream.
 function Run {
     $ErrorActionPreference = 'Continue'
